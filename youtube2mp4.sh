@@ -58,7 +58,7 @@ echo "... done"
 
 # log the transaction
 transactionLog="${tag}.log"
-rm "$transactionLog"
+rm -f "$transactionLog"
 for info in "server: $server" "file: $out_name" "title: $title" "url: $url"; do 
     echo "$info" >> "${transactionLog}"
 done
