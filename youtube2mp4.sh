@@ -21,11 +21,11 @@ if [ -n "$2" ]; then
 fi
 
 # use shared environment if it is available, else use local '.venv' 
-if [ -f /venv/youtube2mp3/bin/activate ]; then
+if [ -f /venv/youdownloader/bin/activate ]; then
     # shellcheck source=/dev/null
-	source /venv/youtube2mp3/bin/activate
-    /venv/youtube2mp3/bin/pip install -qq -U yt-dlp
-    /venv/youtube2mp3/bin/pip install -qq --upgrade pip
+	source /venv/youdownloader/bin/activate
+    /venv/youdownloader/bin/pip install -qq -U yt-dlp
+    /venv/youdownloader/bin/pip install -qq --upgrade pip
 else
     # shellcheck source=/dev/null
 	source .venv/bin/activate
