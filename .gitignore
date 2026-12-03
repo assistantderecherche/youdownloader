@@ -1,0 +1,8 @@
+.venv
+*.mp3*
+*.mp4*
+*.ipynb*
+mp3
+mp4
+tags
+config.local.sh
