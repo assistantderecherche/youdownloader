@@ -47,8 +47,8 @@ if [ "$finished" -eq 1 ]; then
     if [ "$ok" -eq 1 ]; then
         echo -n "cleanup "
         scp "${server}":"${server__log}" "${audioDir}"
-	    ssh "${server}" "rm ${server_mp3}" 
-	    ssh "${server}" "rm ${server_transaction_log}" 
+	    ssh "${server}" "rm -f ${server_mp3}" 
+	    ssh "${server}" "rm -f ${server_transaction_log}" 
 	    rm -f "${server_mp3}"
 	    rm -f "${server_transaction_log}"
         echo "... done"
