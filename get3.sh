@@ -26,6 +26,7 @@ fi
 
 # use ssh to run the command and scp to get the results
 finished=1
+# shellcheck disable=SC2029
 ssh "${server}" "cd ${proj_dir} && \
     ./youtube2mp3.sh $(printf '%q ' "$@")" \
     || finished=0
@@ -42,6 +43,7 @@ if [ "$finished" -eq 1 ]; then
     scp "${server}":"${server_transaction_log}" "${audioDir}" || ok=0
 
     #cleanup
+    # shellcheck disable=SC2029
     if [ "$ok" -eq 1 ]; then
         echo -n "cleanup "
         scp "${server}":"${server__log}" "${audioDir}"

@@ -24,8 +24,10 @@ fi
 
 # the NAS dir might not be ssh-fs-mounted as it relies on the midnight crontab
 mountpoint="$HOME/nas/QNAP-$LOGNAME"
-mounted=$(df | grep "$mountpoint" | grep -v grep)
-if [ ! "$mounted" ]; then
+# deprecated
+#mounted=$(df 2>/dev/null | grep "$mountpoint")
+mounted=$(findmnt -rn -M "$mountpoint" 2>/dev/null)
+if [ -z "$mounted" ]; then
     echo -e "\n==> connecting the NAS dir"
     fusermount -u "${HOME}/nas/QNAP-${LOGNAME}"
 	/home/leonid/bin/mountuser
@@ -33,6 +35,7 @@ fi
 
 # use ssh to run the command and scp to get the results
 finished=1
+# shellcheck disable=SC2029
 ssh "${server}" \
     "cd ${proj_dir} && ./youtube2mp4.sh ${url} ${tag}" \
     || finished=0
@@ -60,12 +63,13 @@ if [ "$finished" -eq 1 ]; then
 	fi
 	
 	# cleanup
+    # shellcheck disable=SC2029
 	if [ "$ok" -eq 1 ]; then
         echo -n "cleanup "
-	    ssh "${server}" "rm ${server_mp4}" 
-	    ssh "${server}" "rm ${server_log}" 
-	    rm -f "${server_mp4}"
-	    rm -f "${server_log}"
+	    ssh "${server}" "rm -f ${server_mp4}" 
+	    ssh "${server}" "rm -f ${server_log}" 
+	    rm -f "${local_mp4}"
+	    rm -f "${local_log}"
         echo "... done"
 	fi
 else
