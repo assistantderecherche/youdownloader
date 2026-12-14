@@ -44,10 +44,10 @@ venv: $(VENV)/.installed ## Create/update the virtualenv
 
 install: venv update ## create .venv. Has to sudo dnf install python3-devel gcc for it to succeed
 
-get3: install update
+get3: install update ## download an mp3 (audio)
 	@./get3.sh "$(url)" "$(tag)"
 
-get4: install update
+get4: install update ## download an mp4 (video)
 	@./get4.sh "$(url)" "$(tag)"
 
 clean: ## Remove the virtualenv

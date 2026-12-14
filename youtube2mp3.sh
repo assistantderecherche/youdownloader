@@ -5,12 +5,13 @@ source config3.sh
 url=$1
 if [ -z "$url" ]; then
 	echo -e "Usage:"
-	echo -e "  youtube2mp3.sh \"URL\" (or 'URL') <target mp3 name>"
-	echo -e "    ** NOTE: URL is the one that is obtained by copying the shared link, not the one in the browser!"
-	echo -e "    ** NOTE: only one conversion at a time!!!"
+    echo -e "  youtube2mp3.sh <url> <tag>"
+	echo -e "    url is the one that is obtained by copying the shared link, not the one in the browser"
+	echo -e "    url should be surrounded by single ticks as in 'url'"
+    echo -e "    tag to specify the ouptput name: tag.mp3. Defaults to curr"
 	echo -e "For example:"
-	echo -e "  youtube2mp3.sh \"https://www.youtube.com/watch?v=vJqgfJZix78&t=4753s\" platonov"
-	echo -e "  youtube4mp3.sh \"https://www.youtube.com/watch?v=vJqgfJZix78&t=4753s\"\n"
+	echo -e "  youtube2mp3.sh 'https://www.youtube.com/watch?v=vJqgfJZix78&t=4753s' platonov"
+	echo -e "  youtube4mp3.sh 'https://www.youtube.com/watch?v=vJqgfJZix78&t=4753s'\n"
 	exit 0
 fi
 
