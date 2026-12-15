@@ -19,6 +19,11 @@ DETAILS:
 Run YouTube video or audio extractor on the server
 Fetch the result and put it to the video/audio directory
 
+config.local.sh specifies the server:
+    see examples/config.local.example
+    created during make install if not present
+    defaults to using localhost but can be any server with keyless ssh connection and copy of the code in proj/mydownloader/
+
 Audio example:
      make get3 url='https://youtu.be/O0jOeCzzcZA?si=QHNBLO855ifjmZ73' tag=hitUpper
      EQUIVALENT TO : get3.sh 'https://youtu.be/O0jOeCzzcZA?si=QHNBLO855ifjmZ73' hitUpper
