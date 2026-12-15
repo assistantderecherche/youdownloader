@@ -25,6 +25,9 @@ help: ## Show this help
 		/^[a-zA-Z0-9_-]+:.*##/ { printf "  \033[36m%-12s\033[0m %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
 	@sed -ne '/@sed/!s/### //p' $(MAKEFILE_LIST)
 
+config.local.sh: ## create a local config from the example template
+	@cp examples/config.local.example $@
+
 ## 
 ## Sentinel file: only re-runs when requirements.txt changes or venv is missing
 ## This is used only if a local .venv is used
@@ -42,7 +45,7 @@ update:
 
 venv: $(VENV)/.installed ## Create/update the virtualenv
 
-install: venv update ## create .venv. Has to sudo dnf install python3-devel gcc for it to succeed
+install: venv update config.local.sh  ## create .venv. Has to sudo dnf install python3-devel gcc for it to succeed
 
 get3: install update ## download an mp3 (audio)
 	@./get3.sh "$(url)" "$(tag)"

@@ -1,5 +1,5 @@
 #!/bin/bash
 
-export server=digger
-#export server=localhost
+#export server=digger
+export server=localhost
 
