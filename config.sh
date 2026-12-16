@@ -1,5 +1,8 @@
 #!/bin/bash
 
+# default tag name
+export tag='curr'
+
 proj_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/"
 export proj_dir
 

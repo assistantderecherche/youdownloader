@@ -13,7 +13,6 @@ if [ -z "$url" ]; then
 	echo -e '\nURL is missing, stopping\n' && exit 0
 fi
 
-tag='curr'
 if [ -n "$2" ]; then
 	tag="$2"
 fi
