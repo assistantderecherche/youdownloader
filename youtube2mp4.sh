@@ -49,12 +49,12 @@ if [ -e "$out_name" ]; then
   rm "$out_name"
 fi
 
-title=$(yt-dlp -q --no-warnings --print title "$url")
+title=$(yt-dlp -q --no-warnings --print title "$url") || exit
 echo title: "$title"
 
 yt-dlp -q --no-warnings --progress \
     -f "bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]" \
-    -o "${out_name}" "$url"
+    -o "${out_name}" "$url" || exit
 echo "... done"
 
 # log the transaction

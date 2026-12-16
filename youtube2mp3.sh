@@ -49,11 +49,11 @@ if [ -e "$out_name" ]; then
   rm "$out_name"
 fi
 
-title=$(yt-dlp -q --no-warnings --print title "$url")
+title=$(yt-dlp -q --no-warnings --print title "$url") || exit
 echo title: "$title"
 
 yt-dlp -q --no-warnings --progress -x --audio-format mp3 \
-    -o "${out_name}" "$url"
+    -o "${out_name}" "$url" || exit
 echo "... done"
 
 # split mp3 into smaller chunks
